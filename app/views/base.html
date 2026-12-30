@@ -34,7 +34,7 @@
 
             <nav class="main-nav" id="main-nav" aria-label="Navegación principal">
                 <a href="{{ url_for('main.home') }}#inicio">Inicio</a>
-                <a href="{{ url_for('main.home') }}#sobre-mi">Sobre mí</a>
+                <a href="{{ url_for('main.about') }}#sobre-mi">Sobre mí</a>
                 <a href="{{ url_for('main.home') }}#experiencia">Formación</a>
                 <a href="{{ url_for('main.home') }}#habilidades">Habilidades</a>
                 <a href="{{ url_for('projects.list_projects') }}">Proyectos</a>
@@ -42,28 +42,53 @@
             </nav>
 
             <div class="nav-actions">
-                <button
-                    class="theme-toggle"
-                    id="theme-toggle"
-                    type="button"
-                    aria-label="Cambiar a tema claro"
-                    title="Cambiar tema"
-                >
-                    <span id="theme-icon" aria-hidden="true">☀</span>
+                <!-- <button class="theme-toggle" id="theme-toggle" type="button"aria-label="Cambiar a tema claro" title="Cambiar tema"><span id="theme-icon" aria-hidden="true">☀</span></button> -->
+                <div class="header-tool">
+                    <button class="header-tool-button" id="palette-toggle"
+                        type="button" aria-expanded="false"
+                        aria-controls="palette-panel" title="Cambiar colores">
+                        <span aria-hidden="true">◉</span>
+                    </button>
+
+                    <div class="header-panel palette-panel" id="palette-panel" hidden>
+                        <h3>Paleta de colores</h3>
+                        <p>Selecciona el estilo visual de tu portafolio.</p>
+
+                        <div class="palette-options" id="palette-options"></div>
+                    </div>
+                </div>
+
+                <div class="header-tool">
+                    <button class="header-tool-button" id="animation-toggle"
+                        type="button" aria-expanded="false"
+                        aria-controls="animation-panel" title="Configurar animaciones">
+                        <span aria-hidden="true">✧</span>
+                    </button>
+
+                    <div class="header-panel animation-panel" id="animation-panel" hidden>
+                        <h3>Personalizar animaciones</h3>
+
+                        <label for="section-animation">Animación de secciones</label>
+                        <select id="section-animation"></select>
+
+                        <label for="card-animation">Animación de tarjetas</label>
+                        <select id="card-animation"></select>
+
+                        <p class="panel-hint">
+                            Los efectos se reproducen al entrar en pantalla y se
+                            revierten al salir.
+                        </p>
+                    </div>
+                </div>
+
+                <button class="menu-toggle" id="menu-toggle" type="button"
+                    aria-controls="main-nav" aria-expanded="false"
+                    aria-label="Abrir menú">
+                    <span></span>
+                    <span></span>
+                    <span></span>
                 </button>
 
-                <button
-                    class="menu-toggle"
-                    id="menu-toggle"
-                    type="button"
-                    aria-controls="main-nav"
-                    aria-expanded="false"
-                    aria-label="Abrir menú"
-                >
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </button>
             </div>
         </div>
     </header>

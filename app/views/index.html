@@ -4,6 +4,9 @@
 
 {% block content %}
 <section class="hero hero-banner" id="inicio">
+    <canvas class="hero-fx" aria-hidden="true"
+    data-image="{{ url_for('static', filename='img/silueta2.png') }}"
+    data-reveal=""></canvas>
     <div class="hero-copy reveal">
         <p class="eyebrow">
             BIENVENIDO A MI PORTAFOLIO
@@ -35,19 +38,15 @@
     <div class="hero-visual" aria-hidden="true"></div>
 </section>
 
-<section class="content-section section-shell about-section" id="sobre-mi">
+<!-- <section class="content-section section-shell about-section" id="sobre-mi">
     <div class="section-heading section-heading-center reveal">
         <h2 class="about-title">SOBRE <span class="gradient-text">MÍ</span></h2>
     </div>
 
     <div class="about-layout">
-        <!-- Columna izquierda: fotografía con marco desfasado -->
         <figure class="portrait-composition reveal">
-            <!-- Capa 1 (fondo): marco con borde, desfasado arriba/izquierda -->
             <div class="portrait-back-frame" aria-hidden="true"></div>
-            <!-- Capa 2: cuadro de color detrás de la persona -->
             <div class="portrait-box" aria-hidden="true"></div>
-            <!-- Capa 3 (frente): foto recortada que sobresale del cuadro -->
             <img
                 src="{{ url_for('static', filename='img/WhatsApp_Image_2023-07-23_at_8.00 1.png') }}"
                 alt="Retrato de Jonathan Arenas"
@@ -57,7 +56,7 @@
             >
         </figure>
 
-        <!-- Columna derecha: presentación y descarga del CV -->
+        
         <article class="surface-card about-card about-content-card reveal">
             <span class="card-kicker">PRESENTACIÓN</span>
             <h3>Curiosidad que se convierte en código.</h3>
@@ -80,9 +79,9 @@
             </div>
         </article>
     </div>
-</section>
+</section> -->
 
-<section class="content-section section-shell" id="experiencia">
+<!-- <section class="content-section section-shell" id="experiencia">
     <div class="section-heading reveal">
         <p class="eyebrow">MI RECORRIDO</p>
         <h2>Experiencia y <span class="gradient-text">formación</span></h2>
@@ -126,9 +125,9 @@
         </p>
         {% endfor %}
     </div>
-</section>
+</section> -->
 
-<section class="content-section section-shell" id="habilidades">
+<!-- <section class="content-section section-shell" id="habilidades">
     <div class="section-heading reveal">
         <p class="eyebrow">TECNOLOGÍAS</p>
         <h2> Mis <span class="gradient-text">habilidades</span> </h2>
@@ -155,7 +154,7 @@
         </p>
         {% endfor %}
     </div>
-</section>
+</section> -->
 
 <section class="content-section section-shell" id="proyectos">
     <div class="section-heading reveal">

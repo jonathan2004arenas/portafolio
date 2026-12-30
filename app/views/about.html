@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block title %}Sobre mí | Jonathan Arenas{% endblock %}
+
+{% block content %}
+<section class="hero hero-banner about-hero">
+    <canvas class="hero-fx" aria-hidden="true"></canvas>
+
+    <div class="about-hero-inner">
+        <figure class="portrait-composition">
+            <div class="portrait-back-frame" aria-hidden="true"></div>
+            <div class="portrait-box" aria-hidden="true"></div>
+            <img class="portrait-cutout" alt="Retrato de Jonathan Arenas"
+                src="{{ url_for('static', filename='img/WhatsApp_Image_2023-07-23_at_8.00 1.png') }}">
+        </figure>
+
+        <div class="about-hero-text">
+            <p class="eyebrow">SOBRE MÍ</p>
+            <h1>HOLA, SOY JONATHAN</h1>
+            <p class="hero-description">Aprendo construyendo: cada proyecto es un paso para convertir ideas en soluciones reales.</p>
+            <div class="hero-actions">
+                <a class="button button-primary" download
+                    href="{{ url_for('static', filename='docs/hoja-de-vida-jonathan-arenas.pdf') }}">↓ Descargar CV</a>
+                <a class="button button-secondary" href="{{ url_for('main.contact') }}">Contactarme</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="content-section section-shell">
+    <div class="section-heading">
+        <p class="eyebrow">QUIÉN SOY</p>
+        <h2>Curiosidad que se <span class="gradient-text">convierte en código</span></h2>
+    </div>
+    <article class="surface-card about-card">
+        <p>Soy Jonathan Arenas, estudiante de Análisis y Desarrollo de Software. Me entusiasma crear soluciones innovadoras, trabajar en equipo y convertir ideas en proyectos digitales.</p>
+        <p>Estoy construyendo mis habilidades paso a paso, combinando aprendizaje constante con práctica y proyectos reales.</p>
+    </article>
+</section>
+
+<section class="content-section section-shell">
+    <div class="section-heading">
+        <p class="eyebrow">MI RECORRIDO</p>
+        <h2>Mi <span class="gradient-text">experiencia</span></h2>
+    </div>
+    <div class="timeline timeline-modern">
+        {% for experience in experiences %}
+        <article class="timeline-item">
+            <span class="timeline-marker"></span>
+            <div class="surface-card timeline-card">
+                <div class="timeline-card-top">
+                    <span class="timeline-date">{{ experience.start_date or "Sin fecha de inicio" }} – {{ experience.end_date or "Actualidad" }}</span>
+                    <span class="timeline-type">{{ experience.category }}</span>
+                </div>
+                <h3>{{ experience.title }}</h3>
+                <p class="timeline-place">{{ experience.organization }}</p>
+                <p>{{ experience.description }}</p>
+                <div class="tags">
+                    {% for technology in experience.technologies or [] %}
+                    <span class="tag">{{ technology }}</span>
+                    {% endfor %}
+                </div>
+            </div>
+        </article>
+        {% else %}
+        <p>Todavía no hay experiencias registradas.</p>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="content-section section-shell">
+    <div class="section-heading">
+        <p class="eyebrow">TECNOLOGÍAS</p>
+        <h2>Mis <span class="gradient-text">habilidades</span></h2>
+    </div>
+    <div class="skills-grid skills-progress-grid">
+        {% for skill in skills %}
+        <article class="surface-card skill-card skill-progress-card">
+            <div class="skill-progress" style="--progress: {{ skill.percentage }}">
+                <div class="skill-progress-inner"><span>{{ skill.percentage }}%</span></div>
+            </div>
+            <h3>{{ skill.name }}</h3>
+        </article>
+        {% else %}
+        <p>Todavía no hay habilidades registradas.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}
