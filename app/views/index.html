@@ -1,244 +1,198 @@
 {% extends "base.html" %}
-
 {% block title %}Inicio | Jonathan Arenas - Desarrollador de software{% endblock %}
 
 {% block content %}
-<section class="hero hero-banner" id="inicio">
-    <canvas class="hero-fx" aria-hidden="true"
-    data-image="{{ url_for('static', filename='img/silueta2.png') }}"
-    data-reveal=""></canvas>
-    <div class="hero-copy reveal">
-        <p class="eyebrow">
-            BIENVENIDO A MI PORTAFOLIO
-        </p>
-        <h1>
-            BIENVENIDOS A MI PÁGINA <br>
-            <span class="gradient-text"> SOY UN DESARROLLADOR WEB </span>
-        </h1>
+<!-- 01. HERO -->
+<section class="hero hero-banner home-hero" id="inicio">
+    <canvas class="hero-fx" aria-hidden="true"></canvas>
+
+    <div class="hero-copy">
+        <p class="eyebrow">HOLA, SOY ARENAS</p>
+        <h1>DESARROLLADOR<br><span class="gradient-text">DE SOFTWARE</span></h1>
+        <p class="hero-description">Transformo ideas en soluciones tecnológicas mediante aplicaciones, interfaces web y herramientas que facilitan procesos.</p>
+        <ul class="hero-chips">
+            <li>● Disponible para proyectos</li> <!-- bórralo si no estás buscando -->
+            <li>Desarrollo web</li>
+            <li>Software</li>
+            <li>Automatización</li>
+        </ul>
         <div class="hero-actions">
-            <a class="button button-primary" href="{{ url_for('static', filename='docs/hoja-de-vida-jonathan-arenas.pdf') }}" download>
-                <span aria-hidden="true">↓</span> Descargar hoja de vida
-            </a>
-            <a class="button button-secondary" href="{{ url_for('main.contact') }}">
-                Contactarme
-            </a>
+            <a class="button button-primary" href="#proyectos">Explorar proyectos</a>
+            <a class="button button-secondary" href="{{ url_for('main.about') }}">Conocerme</a>
         </div>
         <div class="social-links" aria-label="Redes sociales">
-            <a href="https://www.linkedin.com/in/jonathan-arenas-b4976b291/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-                <img src="{{ url_for('static', filename='img/iconos/linkedin.png') }}" alt="">
-            </a>
-            <a href="https://www.facebook.com/jonathan.arenas.0/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
-                <img src="{{ url_for('static', filename='img/iconos/facebook.png') }}" alt="">
-            </a>
-            <a href="https://github.com/jonathan2004arenas" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-                <img src="{{ url_for('static', filename='img/iconos/github.png') }}" alt="">
-            </a>
+            <a href="https://www.linkedin.com/in/jonathan-arenas-b4976b291/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><img src="{{ url_for('static', filename='img/iconos/linkedin.png') }}" alt=""></a>
+            <a href="https://www.facebook.com/jonathan.arenas.0/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><img src="{{ url_for('static', filename='img/iconos/facebook.png') }}" alt=""></a>
+            <a href="https://github.com/jonathan2004arenas" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="{{ url_for('static', filename='img/iconos/github.png') }}" alt=""></a>
         </div>
     </div>
-    <div class="hero-visual" aria-hidden="true"></div>
-</section>
 
-<!-- <section class="content-section section-shell about-section" id="sobre-mi">
-    <div class="section-heading section-heading-center reveal">
-        <h2 class="about-title">SOBRE <span class="gradient-text">MÍ</span></h2>
-    </div>
-
-    <div class="about-layout">
-        <figure class="portrait-composition reveal">
+    <!-- FOTO HEADER -->
+    <!-- <div class="hero-photo">
+        <figure class="portrait-composition">
             <div class="portrait-back-frame" aria-hidden="true"></div>
             <div class="portrait-box" aria-hidden="true"></div>
-            <img
-                src="{{ url_for('static', filename='img/WhatsApp_Image_2023-07-23_at_8.00 1.png') }}"
-                alt="Retrato de Jonathan Arenas"
-                class="portrait-cutout"
-                width="383"
-                height="617"
-            >
+            <img class="portrait-cutout" alt="Retrato de Jonathan Arenas"
+                src="{{ url_for('static', filename='img/WhatsApp_Image_2023-07-23_at_8.00 1.png') }}">
         </figure>
+        <span class="orb orb-a" aria-hidden="true">&lt;/&gt;</span>
+        <span class="orb orb-b" aria-hidden="true">{ }</span>
+    </div> -->
+</section>
 
-        
-        <article class="surface-card about-card about-content-card reveal">
-            <span class="card-kicker">PRESENTACIÓN</span>
-            <h3>Curiosidad que se convierte en código.</h3>
-            <p>
-                Soy Jonathan Arenas, estudiante de Análisis y Desarrollo de Software. Me entusiasma crear soluciones innovadoras, trabajar en equipo y convertir ideas en proyectos digitales.
-            </p>
-            <p>
-                Estoy construyendo mis habilidades paso a paso, combinando aprendizaje constante con práctica y proyectos reales.
-            </p>
+<!-- 02. INTRODUCCIÓN -->
+<section class="content-section section-shell" id="introduccion">
+    <div class="section-heading">
+        <p class="eyebrow">QUÉ HAGO</p>
+        <h2>La tecnología es mi herramienta para <span class="gradient-text">transformar ideas en soluciones.</span></h2>
+    </div>
+    <p>Me apasiona el desarrollo de software y construir soluciones que funcionen y le sirvan a quien las usa.</p>
+    <p>Disfruto aprender nuevas tecnologías y enfrentar cada reto paso a paso: entiendo el problema, pruebo y mejoro.</p>
+    <a class="text-link" href="{{ url_for('main.about') }}">Conoce más sobre mí <span>→</span></a>
+</section>
 
-            <div class="about-card-footer">
-                <a class="button button-primary" href="{{ url_for('static', filename='docs/hoja-de-vida-jonathan-arenas.pdf') }}" download>
-                    <svg class="button-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M12 3v12"/>
-                        <path d="m7 10 5 5 5-5"/>
-                        <path d="M5 21h14"/>
-                    </svg>
-                    Descargar CV
-                </a>
-            </div>
-        </article>
-    </div>
-</section> -->
-
-<!-- <section class="content-section section-shell" id="experiencia">
-    <div class="section-heading reveal">
-        <p class="eyebrow">MI RECORRIDO</p>
-        <h2>Experiencia y <span class="gradient-text">formación</span></h2>
-        <p>Mi aprendizaje, mis proyectos y mi crecimiento profesional.</p>
-    </div>
-    <div class="timeline timeline-modern">
-        {% for experience in experiences %}
-        <article class="timeline-item reveal">
-            <span class="timeline-marker"></span>
-            <div class="surface-card timeline-card">
-                <div class="timeline-card-top">
-                    <span class="timeline-date">
-                        {% if experience.start_date %}
-                            {{ experience.start_date }}
-                        {% else %}
-                            Sin fecha de inicio
-                        {% endif %}
-                        – {{ experience.end_date or "Actualidad" }}
-                    </span>
-                    <span class="timeline-type">
-                        {{ experience.category }}
-                    </span>
-                </div>
-                <h3>{{ experience.title }}</h3>
-                <p class="timeline-place">
-                    {{ experience.organization }}
-                </p>
-                <p>{{ experience.description }}</p>
-                {% if experience.technologies %}
-                <div class="tags">
-                    {% for technology in experience.technologies %}
-                    <span class="tag">{{ technology }}</span>
-                    {% endfor %}
-                </div>
-                {% endif %}
-            </div>
-        </article>
-        {% else %}
-        <p class="empty-state">
-            Todavía no hay experiencias o formación registradas.
-        </p>
-        {% endfor %}
-    </div>
-</section> -->
-
-<!-- <section class="content-section section-shell" id="habilidades">
-    <div class="section-heading reveal">
-        <p class="eyebrow">TECNOLOGÍAS</p>
-        <h2> Mis <span class="gradient-text">habilidades</span> </h2>
-        <p>
-            Tecnologías que he explorado durante mi formación y mis proyectos. Los porcentajes representan mi nivel actual de conocimiento.
-        </p>
-    </div>
-    <div class="skills-grid skills-progress-grid">
-        {% for skill in skills %}
-        <article class="surface-card skill-card skill-progress-card reveal">
-            <div class="skill-progress" style="--progress: {{ skill.percentage }}" role="img" aria-label="{{ skill.name }}: {{ skill.percentage }} por ciento">
-                <div class="skill-progress-inner">
-                    <span>{{ skill.percentage }}%</span>
-                </div>
-            </div>
-            <h3>{{ skill.name }}</h3>
-            <p>
-                Habilidad gestionada desde el panel de administración.
-            </p>
-        </article>
-        {% else %}
-        <p class="empty-state">
-            Todavía no hay habilidades registradas.
-        </p>
-        {% endfor %}
-    </div>
-</section> -->
-
+<!-- 03. PROYECTOS -->
 <section class="content-section section-shell" id="proyectos">
-    <div class="section-heading reveal">
+    <div class="section-heading">
         <p class="eyebrow">TRABAJOS SELECCIONADOS</p>
         <h2>Proyectos <span class="gradient-text">destacados</span></h2>
-        <p>
-            Una selección de ejercicios y desarrollos que forman parte de mi aprendizaje.
-        </p>
     </div>
-    <div class="project-grid featured-projects">
+    <ul class="project-list">
         {% for project in featured_projects %}
-        <article class="surface-card featured-project reveal">
-            {% if project.image %}
-            <a class="project-image" href="{{ url_for('projects.project_detail', project_id=project.id) }}" aria-label="Ver detalles de {{ project.title }}">
-                <img src="{{ url_for('static', filename=project.image) }}" alt="Vista previa del proyecto {{ project.title }}" loading="lazy">
+        <li data-title="{{ project.title }}" data-tech="{{ project.technologies | join(',') | lower }}">
+            <a class="project-row" href="{{ url_for('projects.project_detail', project_id=project.id) }}">
+                <small>{{ "%02d" | format(loop.index) }}</small>
+                <strong>{{ project.title }}</strong>
+                <span>{{ project.technologies | join(' · ') }}</span>
             </a>
-            {% endif %}
-            <div class="project-body">
-                <span class="card-kicker">
-                    {{ "%02d" | format(loop.index) }} / PROYECTO
-                </span>
-                <h3>{{ project.title }}</h3>
+            <div class="project-preview">
+                {% if project.image %}
+                <img src="{{ url_for('static', filename=project.image) }}" alt="Vista de {{ project.title }}">
+                {% endif %}
                 <p>{{ project.description }}</p>
-                <div class="tags">
-                    {% for technology in project.technologies %}
-                    <span class="tag">{{ technology }}</span>
-                    {% endfor %}
-                </div>
-                <a class="text-link" href="{{ url_for('projects.project_detail', project_id=project.id) }}">
-                    Ver detalles <span aria-hidden="true">→</span>
-                </a>
             </div>
-        </article>
+        </li>
         {% endfor %}
-    </div>
-    <div class="section-action reveal">
-        <a class="button button-secondary" href="{{ url_for('projects.list_projects') }}">
-            Explorar todos los proyectos <span aria-hidden="true">→</span>
-        </a>
+    </ul>
+    <div class="section-action">
+        <a class="button button-secondary" href="{{ url_for('projects.list_projects') }}">Explorar todos mis proyectos →</a>
     </div>
 </section>
 
-<section class="content-section contact-section section-shell" id="contacto">
-    <div class="contact-copy reveal">
-        <p class="eyebrow">¿TRABAJAMOS JUNTOS?</p>
-        <h2>Hagamos realidad una <span class="gradient-text">buena idea.</span></h2>
-        <p>
-            Si quieres conversar sobre desarrollo web, compartir una idea o conocer más sobre mi trabajo, puedes contactarme por correo o conectar conmigo en mis redes.
-        </p>
-        <a class="button button-primary" href="mailto:jonathanarenas11282004@gmail.com">
-            Escribirme un correo ↗
-        </a>
+<!-- 04. QUÉ PUEDO HACER -->
+<section class="content-section section-shell" id="servicios">
+    <div class="section-heading">
+        <p class="eyebrow">ESPECIALIDADES</p>
+        <h2>¿Qué puedo <span class="gradient-text">hacer?</span></h2>
     </div>
-    <div class="surface-card contact-card reveal">
-        <div class="contact-method">
-            <span class="contact-symbol" aria-hidden="true">@</span>
-            <div>
-                <span>Correo electrónico</span>
-                <a href="mailto:jonathanarenas11282004@gmail.com">
-                    jonathanarenas11282004@gmail.com
-                </a>
-            </div>
+    <div class="services-grid">
+        {% for title, text in [
+            ("Desarrollo web", "Páginas y aplicaciones modernas, funcionales y adaptables a distintos dispositivos."),
+            ("Desarrollo de software", "Soluciones para gestionar información, automatizar tareas y resolver necesidades."),
+            ("Automatización e integraciones", "Conexión de herramientas, servicios y sistemas para optimizar procesos."),
+            ("Bases de datos y backend", "Lógica de negocio, gestión de datos y funciones del lado del servidor.")
+        ] %}
+        <article class="surface-card service-card">
+            <span class="card-kicker">0{{ loop.index }}</span>
+            <h3>{{ title }}</h3>
+            <p>{{ text }}</p>
+        </article>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- 05. STACK -->
+<!-- 05. STACK -->
+<section class="content-section section-shell" id="stack">
+    <div class="section-heading">
+        <p class="eyebrow">HERRAMIENTAS</p>
+        <h2>Mi stack <span class="gradient-text">tecnológico</span></h2>
+        <p>Toca una herramienta para ver en qué proyectos destacados la usé.</p>
+    </div>
+
+    {% set catalog = {
+        "html": ("Frontend", "Estructura el contenido de la página"),
+        "css": ("Frontend", "Define colores, diseño y adaptación a pantallas"),
+        "javascript": ("Frontend", "Agrega interactividad"),
+        "bootstrap": ("Frontend", "Componentes y diseño adaptable"),
+        "python": ("Backend", "Lógica del servidor"),
+        "flask": ("Backend", "Rutas y aplicaciones web con Python"),
+        "java": ("Backend", "Programación orientada a objetos"),
+        "php": ("Backend", "Lógica web del servidor"),
+        "node.js": ("Backend", "JavaScript en el servidor"),
+        "sql": ("Bases de datos", "Consulta y organiza la información"),
+        "mysql": ("Bases de datos", "Base de datos relacional"),
+        "sqlite": ("Bases de datos", "Base de datos ligera en un archivo"),
+        "git": ("Herramientas y diseño", "Control de versiones"),
+        "github": ("Herramientas y diseño", "Repositorios y colaboración"),
+        "figma": ("Herramientas y diseño", "Diseño de interfaces y prototipos")
+    } %}
+
+    <div class="stack-groups">
+        {% for category in ["Frontend", "Backend", "Bases de datos", "Herramientas y diseño", "Otras"] %}
+            {% set items = [] %}
+            {% for skill in skills %}
+                {% set info = catalog.get(skill.name | lower | trim, ("Otras", "Herramienta que uso en mis proyectos")) %}
+                {% if info[0] == category %}{% set _ = items.append((skill.name, info[1])) %}{% endif %}
+            {% endfor %}
+            {% if items %}
+            <article class="surface-card stack-group">
+                <h3>{{ category }}</h3>
+                <div class="stack-list">
+                    {% for name, detail in items %}
+                    <button type="button" data-skill="{{ name }}"><b>{{ name }}</b><small>{{ detail }}</small></button>
+                    {% endfor %}
+                </div>
+            </article>
+            {% endif %}
+        {% endfor %}
+    </div>
+    <p id="stack-result" aria-live="polite"></p>
+    <a class="text-link" href="{{ url_for('main.about') }}#habilidades">Ver todas mis tecnologías <span>→</span></a>
+</section>
+
+<!-- 06. FORMA DE TRABAJAR -->
+<section class="content-section section-shell" id="proceso">
+    <div class="section-heading">
+        <p class="eyebrow">MI PROCESO</p>
+        <h2>Mi forma de <span class="gradient-text">trabajar</span></h2>
+    </div>
+    <ol class="process">
+        <li><h3>Entender la necesidad</h3><p>Analizar el problema, los objetivos y lo que necesita el usuario.</p></li>
+        <li><h3>Diseñar la solución</h3><p>Definir estructura, funcionalidades y experiencia de usuario.</p></li>
+        <li><h3>Desarrollar</h3><p>Construir la solución e integrar las tecnologías.</p></li>
+        <li><h3>Probar y mejorar</h3><p>Revisar, corregir errores y optimizar.</p></li>
+    </ol>
+</section>
+
+<!-- 07. CONTACTO -->
+<!-- 07. CONTACTO -->
+<section class="connect" id="contacto">
+    <div class="connect-inner">
+        <div>
+            <h2>Hablemos</h2>
+            <p>¿Tienes una idea que quieres convertir en realidad?</p>
+            <a class="mail-pill" href="mailto:jonathanarenas11282004@gmail.com">Enviar correo <span>↗</span></a>
         </div>
-        <div class="contact-method">
-            <span class="contact-symbol" aria-hidden="true">GH</span>
-            <div>
-                <span>GitHub</span>
-                <a href="https://github.com/jonathan2004arenas" target="_blank" rel="noopener noreferrer">
-                    github.com/jonathan2004arenas ↗
-                </a>
+
+        <form class="connect-card" action="https://formsubmit.co/jonathanarenas11282004@gmail.com" method="POST">
+            <h3>Información de contacto*</h3>
+            <div class="connect-row">
+                <input name="name" placeholder="Tu nombre*" aria-label="Nombre" required>
+                <input type="email" name="email" placeholder="Tu correo*" aria-label="Correo" required>
             </div>
-        </div>
-        <div class="contact-method">
-            <span class="contact-symbol" aria-hidden="true">in</span>
-            <div>
-                <span>LinkedIn</span>
-                <a href="https://www.linkedin.com/in/jonathan-arenas-b4976b291/" target="_blank" rel="noopener noreferrer">
-                    Mi perfil profesional ↗
-                </a>
+            <h3>Me interesa*</h3>
+            <div class="connect-chips">
+                {% for option in ["Desarrollo web", "Software", "Automatización", "Otro"] %}
+                <label><input type="radio" name="interes" value="{{ option }}" required><span>{{ option }}</span></label>
+                {% endfor %}
             </div>
-        </div>
-        <p class="contact-note">
-            El formulario de contacto con envío desde el servidor lo construiremos en una siguiente fase.
-        </p>
+            <h3>Tu mensaje*</h3>
+            <input name="_subject" placeholder="Asunto*" aria-label="Asunto" required>
+            <textarea name="message" rows="4" placeholder="Escribe tu mensaje*" aria-label="Mensaje" required></textarea>
+            <input type="text" name="_honey" style="display:none">
+            <button type="submit">Enviar mensaje</button>
+        </form>
     </div>
 </section>
 {% endblock %}

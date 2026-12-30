@@ -68,21 +68,31 @@
     </div>
 </section>
 
-<section class="content-section section-shell">
-    <div class="section-heading">
+<section class="content-section section-shell" id="habilidades">
+    <div class="section-heading reveal">
         <p class="eyebrow">TECNOLOGÍAS</p>
-        <h2>Mis <span class="gradient-text">habilidades</span></h2>
+        <h2> Mis <span class="gradient-text">habilidades</span> </h2>
+        <p>
+            Tecnologías que he explorado durante mi formación y mis proyectos. Los porcentajes representan mi nivel actual de conocimiento.
+        </p>
     </div>
     <div class="skills-grid skills-progress-grid">
         {% for skill in skills %}
-        <article class="surface-card skill-card skill-progress-card">
-            <div class="skill-progress" style="--progress: {{ skill.percentage }}">
-                <div class="skill-progress-inner"><span>{{ skill.percentage }}%</span></div>
+        <article class="surface-card skill-card skill-progress-card reveal">
+            <div class="skill-progress" style="--progress: {{ skill.percentage }}" role="img" aria-label="{{ skill.name }}: {{ skill.percentage }} por ciento">
+                <div class="skill-progress-inner">
+                    <span>{{ skill.percentage }}%</span>
+                </div>
             </div>
             <h3>{{ skill.name }}</h3>
+            <p>
+                Habilidad gestionada desde el panel de administración.
+            </p>
         </article>
         {% else %}
-        <p>Todavía no hay habilidades registradas.</p>
+        <p class="empty-state">
+            Todavía no hay habilidades registradas.
+        </p>
         {% endfor %}
     </div>
 </section>

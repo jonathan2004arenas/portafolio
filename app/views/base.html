@@ -35,8 +35,8 @@
             <nav class="main-nav" id="main-nav" aria-label="Navegación principal">
                 <a href="{{ url_for('main.home') }}#inicio">Inicio</a>
                 <a href="{{ url_for('main.about') }}#sobre-mi">Sobre mí</a>
-                <a href="{{ url_for('main.home') }}#experiencia">Formación</a>
-                <a href="{{ url_for('main.home') }}#habilidades">Habilidades</a>
+                <a href="{{ url_for('main.about') }}#experiencia">Formación</a>
+                <a href="{{ url_for('main.about') }}#habilidades">Habilidades</a>
                 <a href="{{ url_for('projects.list_projects') }}">Proyectos</a>
                 <a href="{{ url_for('main.home') }}#contacto">Contacto</a>
             </nav>
@@ -98,19 +98,31 @@
     </main>
 
     <footer class="site-footer">
-        <div class="footer-inner">
-            <a class="brand footer-brand" href="{{ url_for('main.home') }}">
-                <span class="brand-mark">JA</span>
-                <span>Jonathan Arenas<span class="brand-dot">.</span></span>
-            </a>
-
-            <p>Diseñado y desarrollado con Python, Flask y mucho aprendizaje.</p>
-
-            <p class="copyright">
-                © <span id="current-year">2026</span> Jonathan Arenas.
-                Todos los derechos reservados.
-            </p>
+        <div class="footer-grid">
+            <div>
+                <a class="brand footer-brand" href="{{ url_for('main.home') }}"><span>Jonathan Arenas</span></a>
+                <h3>Sigamos en contacto</h3>
+                <a href="mailto:jonathanarenas11282004@gmail.com">jonathanarenas11282004@gmail.com</a>
+            </div>
+            <div>
+                <h4>ENCUÉNTRAME</h4>
+                <p>Colombia<br>Trabajo remoto</p> <!-- ajusta a tus datos -->
+            </div>
+            <div>
+                <h4>SÍGUEME</h4>
+                <a href="https://www.linkedin.com/in/jonathan-arenas-b4976b291/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a href="https://github.com/jonathan2004arenas" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="https://www.facebook.com/jonathan.arenas.0/" target="_blank" rel="noopener noreferrer">Facebook</a>
+            </div>
+            <div>
+                <h4>MENÚ</h4>
+                <a href="{{ url_for('main.home') }}">Inicio</a>
+                <a href="{{ url_for('main.about') }}">Sobre mí</a>
+                <a href="{{ url_for('projects.list_projects') }}">Proyectos</a>
+                <a href="{{ url_for('main.home') }}#contacto">Contacto</a>
+            </div>
         </div>
+        <p class="footer-copy">© <span id="current-year">2026</span> Jonathan Arenas. Todos los derechos reservados.</p>
     </footer>
 </body>
 </html>

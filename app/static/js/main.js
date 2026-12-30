@@ -292,6 +292,44 @@ Object.entries({
     PALETTES[id] = [name, mode, bg, surface, text, accent, button, accent,
         accent, "#ffffff", null, false, { soft, border, style }];
 });
+// SÓLIDAS CON ESTILO: [nombre, estilo, modo, fondo, tarjeta, texto, botón, acento, suave, borde]
+Object.entries({
+    band1: ["Bandas océano", "bands", "light", "#ffffff", "#ffffff", "#0c2a3e", "#0b5e8e", "#b4461f", "#e3f1f8", "#c3dfec"],
+    band2: ["Bandas bosque", "bands", "dark", "#0c1611", "#14241c", "#e9f5ec", "#2f7d52", "#e8b95b", "#132a1f", "#2c4a39"],
+    band3: ["Bandas vino", "bands", "light", "#fffafa", "#ffffff", "#33121f", "#8a1c46", "#0f6b70", "#f8e6ec", "#ecc7d4"],
+    mark1: ["Resaltador limón", "marker", "light", "#fffef7", "#ffffff", "#1b1b1b", "#1b1b1b", "#6d28d9", "#fff27a", "#e6dc7a"],
+    mark2: ["Resaltador menta", "marker", "light", "#f8fffc", "#ffffff", "#0f2b24", "#0f5f4c", "#be185d", "#b6f5dc", "#a5dcc7"],
+    mark3: ["Resaltador nocturno", "marker", "dark", "#101014", "#1a1a21", "#f5f5f7", "#e5484d", "#7ce7ff", "#3a2b6b", "#3b3b4a"],
+    ink1: ["Tinta azul", "ink", "light", "#f7f9ff", "#ffffff", "#1c2f7a", "#1c2f7a", "#c2255c", "#e8edff", "#ccd6fb"],
+    ink2: ["Tinta sepia", "ink", "light", "#fbf6ec", "#fffbf3", "#4a2f1d", "#6e3f21", "#1f6f6a", "#f2e6d0", "#dcc7a3"],
+    ink3: ["Tinta fósforo", "ink", "dark", "#07110d", "#0d1c16", "#a8f0c6", "#1f8a5b", "#ffd166", "#11251c", "#24503c"],
+    head1: ["Cabecera coral", "header", "light", "#fdfaf9", "#ffffff", "#2a1c1a", "#c2432f", "#245c73", "#fbe9e5", "#eecfc8"],
+    head2: ["Cabecera índigo", "header", "dark", "#0e1020", "#181b33", "#eef0ff", "#5457d6", "#5eead4", "#20244a", "#343a6e"],
+    head3: ["Cabecera oliva", "header", "light", "#fafaf3", "#ffffff", "#242814", "#56661f", "#9a3f1f", "#eef0da", "#d8dcb4"],
+    side1: ["Lateral petróleo", "bar", "light", "#f6fafa", "#ffffff", "#102c30", "#0f5e66", "#a8431d", "#e2f0f1", "#c2dfe1"],
+    side2: ["Lateral ciruela", "bar", "dark", "#150f1a", "#211829", "#f6effa", "#8e4aa8", "#f2b880", "#2b1f36", "#4b3860"],
+    side3: ["Lateral grafito", "bar", "light", "#f7f7f8", "#ffffff", "#1c1d21", "#2f3138", "#0a7a55", "#ececef", "#d5d6db"],
+    pill1: ["Cápsula cielo", "pill", "light", "#eef7ff", "#ffffff", "#132f4c", "#1565c0", "#7b3fb8", "#d9ecff", "#bddcfb"],
+    pill2: ["Cápsula cacao", "pill", "dark", "#17100d", "#251a15", "#f9efe7", "#a65f3e", "#8fd3c1", "#32231c", "#54392c"],
+    pill3: ["Cápsula rosa", "pill", "light", "#fff5f8", "#ffffff", "#3d1426", "#c2185b", "#3949ab", "#ffe3ec", "#f7c4d5"]
+}).forEach(([id, [name, style, mode, bg, surface, text, button, accent, soft, border]]) => {
+    PALETTES[id] = [name, mode, bg, surface, text, accent, button, accent,
+        accent, "#ffffff", null, false, { soft, border, style }];
+});
+// VARIOS COLORES SÓLIDOS: [nombre, estilo, modo, fondo, tarjeta, texto, botón, acento, suave, borde, [5 tonos]]
+Object.entries({
+    mos1: ["Mosaico joya", "mosaic", "light", "#f8f7f4", "#ffffff", "#1e1b2e", "#3b2f7f", "#9d174d", "#eeebf7", "#d9d4ea", ["#3b2f7f", "#0f5e66", "#9d174d", "#8a4b0f", "#1f4d2e"]],
+    mos2: ["Mosaico nocturno", "mosaic", "dark", "#0b0c12", "#15161f", "#f3f3f8", "#4f46b8", "#7dd3c0", "#1b1c29", "#2f3142", ["#35307a", "#14555a", "#7c2249", "#7a3f16", "#27543a"]],
+    mos3: ["Mosaico tierra", "mosaic", "light", "#fbf6ee", "#fffdf8", "#33261c", "#8c3f25", "#2f6150", "#f3e8d8", "#e0ccb0", ["#8c3f25", "#2f6150", "#6b4a1f", "#4a3b6b", "#1f4e6b"]],
+    dots1: ["Acentos confeti", "trim", "light", "#ffffff", "#ffffff", "#17172a", "#17172a", "#6d28d9", "#f4f4f8", "#e2e2ec", ["#2563eb", "#e11d48", "#d97706", "#059669", "#7c3aed"]],
+    dots2: ["Acentos aurora", "trim", "dark", "#080b14", "#101524", "#eef2ff", "#4f5bd5", "#5eead4", "#161c30", "#29324d", ["#5eead4", "#60a5fa", "#a78bfa", "#f472b6", "#fbbf24"]],
+    dots3: ["Acentos galería", "trim", "light", "#faf9f6", "#ffffff", "#222020", "#222020", "#8a3b2a", "#f1eee8", "#ddd8cf", ["#8a3b2a", "#b58a2a", "#3f6b4f", "#2f5d7c", "#6b3f6e"]],
+    sec1: ["Capítulos vivos", "chapters", "light", "#ffffff", "#ffffff", "#171a2b", "#1d4ed8", "#1d4ed8", "#f3f5fb", "#dde2f0", ["#1d4ed8", "#be123c", "#047857", "#7e22ce", "#b45309"]],
+    sec2: ["Capítulos sobrios", "chapters", "light", "#fafafa", "#ffffff", "#20222a", "#1e3a5f", "#1e3a5f", "#f0f1f4", "#dcdee4", ["#1e3a5f", "#5b2a4e", "#2f5141", "#6b4226", "#3f3f66"]]
+}).forEach(([id, [name, style, mode, bg, surface, text, button, accent, soft, border, tones]]) => {
+    PALETTES[id] = [name, mode, bg, surface, text, accent, button, accent,
+        accent, "#ffffff", null, false, { soft, border, style, tones }];
+});
 
 const paletteOptions = document.querySelector("#palette-options");
 
@@ -347,6 +385,8 @@ function applyPalette(id) {
     const brightness = (n >> 16) * 0.299 + ((n >> 8) & 255) * 0.587 + (n & 255) * 0.114;
     html.style.setProperty("--on-button", brightness > 150 ? "#111111" : "#ffffff");
 
+    PALETTES[selected][12]?.tones?.forEach((tone, i) => html.style.setProperty(`--t${i + 1}`, tone));
+
     document.querySelector('meta[name="theme-color"]')?.setAttribute("content", bg);
 
     paletteOptions?.querySelectorAll("button").forEach((button) => {
@@ -361,6 +401,15 @@ function applyPalette(id) {
 if (paletteOptions) {
     const byStyle = (style) => (p) => p[12]?.style === style;
     const groups = [
+        ["Mosaico de colores", byStyle("mosaic")],
+        ["Varios acentos", byStyle("trim")],
+        ["Color por sección", byStyle("chapters")],
+        ["Bandas de color", byStyle("bands")],
+        ["Resaltador", byStyle("marker")],
+        ["Tinta de color", byStyle("ink")],
+        ["Tarjetas con cabecera", byStyle("header")],
+        ["Barra lateral", byStyle("bar")],
+        ["Cápsulas", byStyle("pill")],
         ["Dúos", byStyle("duo")],
         ["Mezclas", byStyle("blend")],
         ["Synthwave", byStyle("synth")],
@@ -439,14 +488,14 @@ Object.entries({
 
 // DISEÑOS DE PORTADA: [nombre, saludo, título 1, título 2]
 const HEROES = {
-    center: ["Centrada", "BIENVENIDO A MI PORTAFOLIO", "BIENVENIDOS A MI PÁGINA", "SOY UN DESARROLLADOR WEB"],
-    left: ["Izquierda", "HOLA, SOY JONATHAN", "CREO EXPERIENCIAS", "PARA LA WEB"],
-    right: ["Derecha", "DESARROLLADOR EN FORMACIÓN", "IDEAS QUE SE VUELVEN", "CÓDIGO"],
-    bottom: ["Abajo", "PORTAFOLIO 2026", "JONATHAN ARENAS", "DESARROLLADOR WEB"],
-    card: ["Tarjeta", "¡QUÉ BUENO VERTE!", "BIENVENIDO", "CONSTRUYAMOS ALGO"],
+    center: ["Centrada", "HOLA, SOY ARENAS", "DESARROLLADOR", "DE SOFTWARE"],
+    left: ["Izquierda", "HOLA, SOY ARENAS", "CREO EXPERIENCIAS", "DIGITALES"],
+    right: ["Derecha", "JONATHAN ARENAS", "IDEAS QUE SE VUELVEN", "SOFTWARE"],
+    bottom: ["Abajo", "PORTAFOLIO", "JONATHAN ARENAS", "DESARROLLADOR"],
+    card: ["Tarjeta", "¡QUÉ BUENO VERTE!", "SOY ARENAS", "CREO SOLUCIONES"],
     side: ["Redes al lado", "< HOLA MUNDO />", "PROGRAMO, APRENDO", "Y CREO"],
-    giant: ["Gigante", "SOY JONATHAN ARENAS", "DESARROLLO", "WEB"],
-    split: ["Dividida", "EDICIÓN PORTAFOLIO", "DISEÑO Y CÓDIGO", "CON PROPÓSITO"]
+    giant: ["Gigante", "SOY JONATHAN ARENAS", "DEV", "SOFTWARE"],
+    split: ["Dividida", "HOLA, SOY ARENAS", "DISEÑO Y CÓDIGO", "CON PROPÓSITO"]
 };
 
 const STYLE_HERO = {
@@ -488,6 +537,33 @@ if (heroSelect) {
 Object.assign(STYLE_HERO, {
     duo: "split", blend: "center", synth: "giant", paper: "left",
     bento: "card", stripes: "bottom", ribbon: "right", spot: "center"
+});
+
+Object.assign(STYLE_HERO, {
+    bands: "left", marker: "center", ink: "split", header: "card", bar: "left", pill: "center"
+});
+
+// ESTILOS DE LETRA Y BOTONES DE LA PORTADA
+[
+    ["type", "Estilo de letra", { serif: "Serif elegante", condensed: "Condensada", mono: "Código", outline: "Contorno", retro: "Sombra 3D", box: "Cajas", thin: "Fina y espaciada", script: "Manuscrita" }],
+    ["buttons", "Estilo de botones", { arrow: "Cápsula con flecha", square: "Cuadrados", line: "Solo borde", under: "Subrayados", solid3d: "Relieve", glass: "Cristal", code: "Corchetes", leaf: "Hoja" }]
+].forEach(([key, title, options]) => {
+    paletteOptions?.insertAdjacentHTML("beforebegin", `
+        <label class="hero-label">${title}
+            <select id="hero-${key}">
+                <option value="auto">Según la paleta</option>
+                ${Object.entries(options).map(([v, t]) => `<option value="${v}">${t}</option>`).join("")}
+            </select>
+        </label>`);
+
+    const select = document.querySelector(`#hero-${key}`);
+    if (!select) return;
+    try { select.value = localStorage.getItem(`portfolio-${key}`) || "auto"; } catch (e) {}
+    html.setAttribute(`data-${key}`, select.value);
+    select.addEventListener("change", () => {
+        html.setAttribute(`data-${key}`, select.value);
+        try { localStorage.setItem(`portfolio-${key}`, select.value); } catch (e) {}
+    });
 });
 
 let savedPalette = "midnight";
@@ -1121,4 +1197,39 @@ if (adminTabs.length > 0 && adminPanels.length > 0) {
     }).observe(hero);
 
     new MutationObserver(build).observe(html, { attributes: true, attributeFilter: ["data-palette"] });
+})();
+
+// ===== CARRUSEL, STACK Y PROCESO =====
+(() => {
+    const track = document.querySelector(".project-carousel");
+    document.querySelectorAll("[data-slide]").forEach((button) => {
+        button.addEventListener("click", () => {
+            track?.scrollBy({ left: Number(button.dataset.slide) * track.clientWidth, behavior: "smooth" });
+        });
+    });
+
+    const result = document.querySelector("#stack-result");
+    const skills = document.querySelectorAll("[data-skill]");
+    skills.forEach((button) => {
+        button.addEventListener("click", () => {
+            const name = button.dataset.skill;
+            const found = [...document.querySelectorAll("[data-tech]")]
+                .filter((card) => card.dataset.tech.split(",").includes(name.toLowerCase()))
+                .map((card) => card.dataset.title);
+            skills.forEach((b) => b.classList.toggle("is-selected", b === button));
+            result.textContent = found.length
+                ? `${name}: ${found.join(", ")}`
+                : `${name}: aún no está en mis proyectos destacados.`;
+        });
+    });
+
+    const process = document.querySelector(".process");
+    if (!process) return;
+    const update = () => {
+        const box = process.getBoundingClientRect();
+        const progress = (window.innerHeight * 0.85 - box.top) / (box.height + window.innerHeight * 0.25);
+        process.style.setProperty("--progress-line", Math.max(0, Math.min(1, progress)));
+    };
+    window.addEventListener("scroll", update, { passive: true });
+    update();
 })();
